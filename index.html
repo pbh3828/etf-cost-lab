@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="국내 상장 해외 ETF의 공시 기준 실질 비용을 비교합니다." />
+  <title>ETF 비용연구소 — 숨은 실질 수수료 비교기</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="source.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#"><span>ETF</span> 비용연구소</a>
+    <nav><a href="#compare">비용 비교</a><a href="#method">계산 기준</a></nav>
+    <button class="data-date">데이터 기준일 <b>2025.06</b></button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow">ETF REAL COST CALCULATOR</div>
+      <h1>0.01%인 줄 알았던 ETF,<br><em>진짜 비용</em>은 다릅니다.</h1>
+      <p>광고 속 총보수 뒤에 가려진 기타비용과 매매중개수수료까지.<br>같은 지수를 추종하는 ETF의 장기 비용을 한눈에 비교하세요.</p>
+      <div class="hero-proof"><span>금융투자협회 전자공시 기준</span><span>매월 업데이트</span><span>회원가입 없음</span></div>
+    </section>
+
+    <section class="calculator" id="compare">
+      <div class="controls-card">
+        <div class="section-title"><span>01</span><div><h2>비교 조건</h2><p>같은 지수를 추종하는 상품끼리 비교해요.</p></div></div>
+
+        <label class="field-label" for="indexSelect">추종 지수</label>
+        <div class="select-wrap">
+          <select id="indexSelect">
+            <option value="sp500">미국 S&amp;P 500</option>
+            <option value="nasdaq">미국 나스닥 100</option>
+            <option value="semiconductor">미국 필라델피아 반도체</option>
+          </select>
+        </div>
+
+        <div class="split-fields">
+          <div>
+            <label class="field-label" for="amount">투자 금액</label>
+            <div class="input-wrap"><input id="amount" inputmode="numeric" value="10,000,000"><span>원</span></div>
+          </div>
+          <div>
+            <label class="field-label" for="period">투자 기간</label>
+            <div class="period-control"><button id="minus" aria-label="1년 줄이기">−</button><strong><span id="period">10</span>년</strong><button id="plus" aria-label="1년 늘리기">＋</button></div>
+          </div>
+        </div>
+
+        <div class="return-row"><div><label class="field-label" for="returnRate">예상 연 수익률</label><small>비용 차이만 보기 위한 공통 가정</small></div><div class="rate-input"><input id="returnRate" type="number" min="0" max="30" step="0.5" value="7"><span>%</span></div></div>
+        <button class="calculate-btn" id="calculate">실질 비용 다시 계산하기 <span>→</span></button>
+      </div>
+
+      <div class="results">
+        <div class="section-title"><span>02</span><div><h2>비교 결과</h2><p><b id="resultPeriod">10년</b> 뒤, 비용만으로 생기는 차이입니다.</p></div></div>
+        <div class="insight" id="insight"></div>
+        <div class="cards" id="cards"></div>
+        <div class="legend"><span><i class="dot blue"></i>예상 평가액</span><span><i class="dot gray"></i>누적 비용</span></div>
+        <div class="chart" id="chart"></div>
+      </div>
+    </section>
+
+    <section class="method" id="method">
+      <div><span class="big-num">0.01%</span><p>광고에서 주로 보는<br><b>총보수</b></p></div>
+      <span class="plus">＋</span><div><span class="big-num coral">0.09%</span><p>운용 과정에서 발생하는<br><b>기타비용</b></p></div>
+      <span class="plus">＋</span><div><span class="big-num mustard">0.04%</span><p>펀드가 자산을 사고팔 때 드는<br><b>매매중개수수료율</b></p></div>
+      <span class="equals">＝</span><div class="total"><span class="big-num">0.14%</span><p>투자자가 확인해야 할<br><b>연간 실질 비용</b></p></div>
+    </section>
+
+    <aside class="notice"><b>꼭 확인하세요</b><p>비용은 각 상품 카드에 표시된 공시 기준일의 운용사·판매사 공개자료를 사용합니다. 기타비용은 총보수비용에서 총보수를 차감해 산출했습니다. 매매중개수수료율은 직전 회계기간에 발생한 과거 비용이므로 향후 비용과 다를 수 있습니다.</p></aside>
+  </main>
+  <footer><span>ETF 비용연구소</span><p>보이지 않던 비용을, 보이게.</p><small>본 서비스는 정보 제공 목적이며 투자 권유가 아닙니다.</small></footer>
+  <script src="app.js"></script>
+</body>
+</html>

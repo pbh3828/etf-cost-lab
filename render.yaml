@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: etf-cost-lab
+    runtime: node
+    plan: free
+    buildCommand: npm run check
+    startCommand: npm start
+    healthCheckPath: /api/meta
+    autoDeploy: true

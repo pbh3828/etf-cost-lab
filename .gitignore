@@ -1,0 +1,7 @@
+node_modules/
+*.log
+.env
+.DS_Store
+etf-costs.sqlite
+etf-costs.sqlite-shm
+etf-costs.sqlite-wal
